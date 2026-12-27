@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<!-- 把应用图标编进 exe：QApplication::setWindowIcon(":/icons/mediahub.png")
+     这样任务栏、Alt+Tab、标题栏都用同一张图，不依赖外部文件。 -->
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <file alias="mediahub.png">../assets/icon/icon_256.png</file>
+        <file alias="mediahub_48.png">../assets/icon/icon_48.png</file>
+        <file alias="mediahub_32.png">../assets/icon/icon_32.png</file>
+    </qresource>
+</RCC>

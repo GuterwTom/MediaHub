@@ -1,0 +1,79 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "17"
+      }
+    },
+    {
+      "name": "nv-ninja-base",
+      "hidden": true,
+      "inherits": "windows-base",
+      "generator": "Ninja",
+      "description": "Ninja 变体：需先在 MSVC 开发者命令行里运行（或设置 MEDIAHUB_NINJA / MEDIAHUB_MSVC_COMPILER）",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "x64-debug",
+      "displayName": "x64 Debug",
+      "inherits": "windows-base",
+      "cacheVariables": {}
+    },
+    {
+      "name": "x64-release",
+      "displayName": "x64 Release",
+      "inherits": "windows-base",
+      "cacheVariables": {}
+    },
+    {
+      "name": "x64-debug-ninja",
+      "displayName": "x64 Debug (Ninja)",
+      "inherits": "nv-ninja-base",
+      "cacheVariables": {}
+    },
+    {
+      "name": "x64-release-ninja",
+      "displayName": "x64 Release (Ninja)",
+      "inherits": "nv-ninja-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-debug",
+      "configurePreset": "x64-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "x64-release",
+      "configurePreset": "x64-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "x64-debug-ninja",
+      "configurePreset": "x64-debug-ninja",
+      "configuration": "Debug"
+    },
+    {
+      "name": "x64-release-ninja",
+      "configurePreset": "x64-release-ninja",
+      "configuration": "Release"
+    }
+  ]
+}

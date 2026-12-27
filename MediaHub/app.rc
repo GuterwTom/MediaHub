@@ -1,0 +1,40 @@
+// MediaHub 的 Windows 资源：exe 图标 + 版本信息。
+//
+// 图标由 assets/icon/mediahub_1024.png 生成（多尺寸 ico，16~256），
+// 内容：深蓝紫底 + 白色播放三角 + 青色取景角标 + AI 星芒，
+// 对应"看片 + 实时增强"这个产品定位。
+//
+// 注意：这个文件只能用 ASCII/ANSI，不能带 UTF-8 BOM，
+// 否则 rc.exe 在部分区域设置下会解析失败。
+
+#include <windows.h>
+
+IDI_ICON1 ICON "../assets/icon/mediahub.ico"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION     1,0,0,0
+ PRODUCTVERSION  1,0,0,0
+ FILEFLAGSMASK   0x3fL
+ FILEFLAGS       0x0L
+ FILEOS          VOS_NT_WINDOWS32
+ FILETYPE        VFT_APP
+ FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "MediaHub"
+            VALUE "FileDescription",  "MediaHub - Video & Live Center"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "MediaHub"
+            VALUE "OriginalFilename", "MediaHub.exe"
+            VALUE "ProductName",      "MediaHub"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

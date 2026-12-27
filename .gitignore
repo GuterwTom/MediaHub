@@ -1,0 +1,31 @@
+# 构建产物
+out/
+build/
+*.user
+*.suo
+.vs/
+
+# 本机路径配置（请勿提交）
+developer.paths.cmake
+
+# CMake 缓存
+CMakeCache.txt
+CMakeFiles/
+*.vcxproj.user
+
+# 临时文件
+*.ilk
+*.pdb
+*.obj
+*.log
+
+# AI 模型权重（体积大，且需确认分发许可，见 README §10）
+*.onnx
+
+# 发布用：大体积第三方二进制与模型不进仓库（来源见 README §3 / §10）
+third_party/
+models/
+dist/
+testdata/
+# 本机沙箱诊断产物（含本机 ACL/SID 信息，不发布）
+MediaHub/_acl-repair/
